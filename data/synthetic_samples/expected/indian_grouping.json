@@ -1,0 +1,38 @@
+{
+  "fixture": "indian_grouping.csv",
+  "description": "Indian lakh/crore comma-grouped currency amounts in quoted CSV cells",
+  "expected": {
+    "transaction_count": 4,
+    "error_count": 0,
+    "transactions": [
+      {
+        "date": "2024-01-04",
+        "amount": "250000.00",
+        "category": "INCOME",
+        "merchant": "Hdfc0001234 Annual Bonus",
+        "account": "Savings"
+      },
+      {
+        "date": "2024-05-04",
+        "amount": "-123456.78",
+        "category": "OTHER",
+        "merchant": "Hdfc0001234 Property Booking",
+        "account": "Savings"
+      },
+      {
+        "date": "2024-10-04",
+        "amount": "-105000.00",
+        "category": "SHOPPING",
+        "merchant": "Amazon",
+        "account": "Savings"
+      },
+      {
+        "date": "2024-04-15",
+        "amount": "-25000.00",
+        "category": "RENT",
+        "merchant": "Hdfc0001234 Landlord Rent",
+        "account": "Savings"
+      }
+    ]
+  }
+}

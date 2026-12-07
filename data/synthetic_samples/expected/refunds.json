@@ -1,0 +1,38 @@
+{
+  "fixture": "refunds.csv",
+  "description": "Two merchant purchases paired with matching positive refunds within 5 days",
+  "expected": {
+    "transaction_count": 4,
+    "error_count": 0,
+    "transactions": [
+      {
+        "date": "2024-01-04",
+        "amount": "-5000.00",
+        "category": "SHOPPING",
+        "merchant": "Amazon",
+        "account": "Savings"
+      },
+      {
+        "date": "2024-03-04",
+        "amount": "-2200.00",
+        "category": "SHOPPING",
+        "merchant": "Flipkart",
+        "account": "Savings"
+      },
+      {
+        "date": "2024-05-04",
+        "amount": "5000.00",
+        "category": "SHOPPING",
+        "merchant": "Amazon",
+        "account": "Savings"
+      },
+      {
+        "date": "2024-07-04",
+        "amount": "2200.00",
+        "category": "SHOPPING",
+        "merchant": "Flipkart",
+        "account": "Savings"
+      }
+    ]
+  }
+}

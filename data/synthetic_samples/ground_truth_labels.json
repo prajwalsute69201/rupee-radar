@@ -1,0 +1,967 @@
+{
+  "aggregates": {
+    "by_category": {
+      "DINING": 13,
+      "ENTERTAINMENT": 2,
+      "GROCERIES": 7,
+      "INCOME": 8,
+      "OTHER": 9,
+      "RENT": 1,
+      "SAVINGS": 1,
+      "SHOPPING": 13,
+      "TRANSFER": 5,
+      "TRANSPORT": 3,
+      "UTILITIES": 3
+    },
+    "by_confidence": {
+      "high": 47,
+      "low": 4,
+      "medium": 14
+    },
+    "recurring_transactions": 13,
+    "refund_transactions": 2,
+    "total_labeled_transactions": 65,
+    "transfer_transactions": 3
+  },
+  "created_at": "2026-01-01",
+  "description": "Ground truth labels for synthetic fixtures. Each entry labels one transaction with expected category, merchant, recurring status, and filter classification.",
+  "fixtures": {
+    "csv/accounting_negatives.csv": {
+      "description": "Parenthesized accounting negative outflows with Indian comma grouping",
+      "transactions": [
+        {
+          "expected_canonical_merchant": null,
+          "expected_category": "INCOME",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": null,
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Salary credit — should categorize as INCOME via Tier 1 rules",
+          "raw_description": "NEFT CR:HDFC0001234 SALARY CREDIT",
+          "transaction_index": 0
+        },
+        {
+          "expected_canonical_merchant": "SWIGGY",
+          "expected_category": "DINING",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Swiggy",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Swiggy food delivery UPI outflow",
+          "raw_description": "UPI/P2M/111222333444/swiggy@ybl/Order",
+          "transaction_index": 1
+        },
+        {
+          "expected_canonical_merchant": "BIGBASKET",
+          "expected_category": "GROCERIES",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "BigBasket",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "BigBasket POS grocery purchase",
+          "raw_description": "POS DEBIT VISA 1122 BIGBASKET",
+          "transaction_index": 2
+        },
+        {
+          "expected_canonical_merchant": "BESCOM",
+          "expected_category": "UTILITIES",
+          "expected_frequency": "MONTHLY",
+          "expected_is_recurring": true,
+          "expected_merchant": "BESCOM",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "BESCOM electricity NACH mandate; recurring pattern though single occurrence here",
+          "raw_description": "NACH DR HDFC0001234 BESCOM ELECTRICITY",
+          "transaction_index": 3
+        }
+      ]
+    },
+    "csv/credit_card_payment.csv": {
+      "description": "Credit card bill payment from Savings alongside card purchases in Credit Card account",
+      "transactions": [
+        {
+          "expected_canonical_merchant": "SWIGGY",
+          "expected_category": "DINING",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Swiggy",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Credit card Swiggy purchase — true spend, not a transfer",
+          "raw_description": "POS DEBIT VISA 1122 SWIGGY",
+          "transaction_index": 0
+        },
+        {
+          "expected_canonical_merchant": "AMAZON",
+          "expected_category": "SHOPPING",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Amazon",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Credit card Amazon purchase — true spend, not a transfer",
+          "raw_description": "POS DEBIT VISA 1122 AMAZON",
+          "transaction_index": 1
+        },
+        {
+          "expected_canonical_merchant": null,
+          "expected_category": "TRANSFER",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": null,
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "CREDIT_CARD_PAYMENT",
+          "label_confidence": "medium",
+          "notes": "Credit card bill settlement from Savings — excluded as CREDIT_CARD_PAYMENT by Task 5.1; medium confidence for category because categories.yaml lacks a dedicated CC PAYMENT -> TRANSFER rule",
+          "raw_description": "NEFT DR:CC PAYMENT HDFC",
+          "transaction_index": 2
+        }
+      ]
+    },
+    "csv/empty.csv": {
+      "description": "Zero-byte empty CSV file — produces zero transactions",
+      "transactions": []
+    },
+    "csv/header_only.csv": {
+      "description": "Valid header row with zero data rows — produces zero transactions",
+      "transactions": []
+    },
+    "csv/indian_grouping.csv": {
+      "description": "Indian lakh/crore comma-grouped currency amounts",
+      "transactions": [
+        {
+          "expected_canonical_merchant": null,
+          "expected_category": "INCOME",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": null,
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Annual bonus inflow via NEFT credit",
+          "raw_description": "NEFT CR:HDFC0001234 ANNUAL BONUS",
+          "transaction_index": 0
+        },
+        {
+          "expected_canonical_merchant": null,
+          "expected_category": "OTHER",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": null,
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "medium",
+          "notes": "Large property booking outflow — OTHER under current taxonomy (no dedicated REAL_ESTATE category)",
+          "raw_description": "NEFT DR:HDFC0001234 PROPERTY BOOKING",
+          "transaction_index": 1
+        },
+        {
+          "expected_canonical_merchant": "AMAZON",
+          "expected_category": "SHOPPING",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Amazon",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Amazon appliances purchase via UPI",
+          "raw_description": "UPI/P2M/321098765432/amazon@okaxis/Appliances",
+          "transaction_index": 2
+        },
+        {
+          "expected_canonical_merchant": null,
+          "expected_category": "RENT",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": null,
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "High-value NEFT rent payment to landlord",
+          "raw_description": "NEFT DR:HDFC0001234 LANDLORD RENT",
+          "transaction_index": 3
+        }
+      ]
+    },
+    "csv/internal_transfers.csv": {
+      "description": "Paired internal self-transfer outflow from Savings and inflow to Wallet",
+      "transactions": [
+        {
+          "expected_canonical_merchant": null,
+          "expected_category": "TRANSFER",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": null,
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "INTERNAL_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Outflow leg of paired Savings-to-Wallet self transfer — excluded from spending",
+          "raw_description": "NEFT DR:SELF TRANSFER TO WALLET",
+          "transaction_index": 0
+        },
+        {
+          "expected_canonical_merchant": null,
+          "expected_category": "TRANSFER",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": null,
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "INTERNAL_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Inflow leg of paired Savings-to-Wallet self transfer — excluded from income",
+          "raw_description": "NEFT CR:SELF TRANSFER FROM SAVINGS",
+          "transaction_index": 1
+        }
+      ]
+    },
+    "csv/malformed_rows.csv": {
+      "description": "Mixed valid and malformed rows; only the 2 valid post-parse transactions are labeled (raw rows 1, 2, 3 fail parsing with errors)",
+      "transactions": [
+        {
+          "expected_canonical_merchant": "SWIGGY",
+          "expected_category": "DINING",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Swiggy",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "First valid row (raw data row 0 / post-parse index 0)",
+          "raw_description": "SWIGGY ORDER",
+          "transaction_index": 0
+        },
+        {
+          "expected_canonical_merchant": null,
+          "expected_category": "OTHER",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": null,
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Second valid parsed transaction (raw data row 4, post-parse index 1 because raw rows 1-3 had invalid date, invalid amount, and empty description)",
+          "raw_description": "VALID ROW",
+          "transaction_index": 1
+        }
+      ]
+    },
+    "csv/mixed_date_formats.csv": {
+      "description": "Mixed DD/MM/YYYY and YYYY-MM-DD formats — low confidence because Task 2.2 date cleaning may reject mixed-format columns before categorization",
+      "transactions": [
+        {
+          "expected_canonical_merchant": "SWIGGY",
+          "expected_category": "DINING",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Swiggy",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "low",
+          "notes": "Swiggy order in mixed-date fixture; low confidence due to upstream date ambiguity",
+          "raw_description": "SWIGGY ORDER",
+          "transaction_index": 0
+        },
+        {
+          "expected_canonical_merchant": "ZOMATO",
+          "expected_category": "DINING",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Zomato",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "low",
+          "notes": "Zomato order in mixed-date fixture; low confidence due to upstream date ambiguity",
+          "raw_description": "ZOMATO ORDER",
+          "transaction_index": 1
+        },
+        {
+          "expected_canonical_merchant": "UBER",
+          "expected_category": "TRANSPORT",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Uber",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "low",
+          "notes": "Uber ride in mixed-date fixture; low confidence due to upstream date ambiguity",
+          "raw_description": "UBER RIDE",
+          "transaction_index": 2
+        },
+        {
+          "expected_canonical_merchant": "OLA",
+          "expected_category": "TRANSPORT",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Ola",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "low",
+          "notes": "Ola ride in mixed-date fixture; low confidence due to upstream date ambiguity",
+          "raw_description": "OLA RIDE",
+          "transaction_index": 3
+        }
+      ]
+    },
+    "csv/nach_mandates.csv": {
+      "description": "Four NACH DR mandate rows carrying 20-character synthetic UMRNs — all monthly recurring",
+      "transactions": [
+        {
+          "expected_canonical_merchant": null,
+          "expected_category": "OTHER",
+          "expected_frequency": "MONTHLY",
+          "expected_is_recurring": true,
+          "expected_merchant": "LIC of India",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "medium",
+          "notes": "Insurance premium NACH mandate — OTHER under current taxonomy (future INSURANCE category would be better); recurring pattern though single occurrence here",
+          "raw_description": "NACH DR HDFC0000123456789012 LIC OF INDIA PREMIUM",
+          "transaction_index": 0
+        },
+        {
+          "expected_canonical_merchant": null,
+          "expected_category": "SAVINGS",
+          "expected_frequency": "MONTHLY",
+          "expected_is_recurring": true,
+          "expected_merchant": "HDFC Mutual Fund",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Mutual fund SIP NACH mandate — SAVINGS via Tier 1; recurring pattern though single occurrence here",
+          "raw_description": "NACH DR ICIC0000123456789012 HDFC MUTUAL FUND SIP",
+          "transaction_index": 1
+        },
+        {
+          "expected_canonical_merchant": "AIRTEL",
+          "expected_category": "UTILITIES",
+          "expected_frequency": "MONTHLY",
+          "expected_is_recurring": true,
+          "expected_merchant": "Airtel",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Airtel postpaid bill NACH mandate — recurring pattern though single occurrence here",
+          "raw_description": "NACH DR SBIN0000123456789012 AIRTEL POSTPAID",
+          "transaction_index": 2
+        },
+        {
+          "expected_canonical_merchant": "BESCOM",
+          "expected_category": "UTILITIES",
+          "expected_frequency": "MONTHLY",
+          "expected_is_recurring": true,
+          "expected_merchant": "BESCOM",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "BESCOM electricity NACH mandate — recurring pattern though single occurrence here",
+          "raw_description": "NACH DR AXIS0000123456789012 BESCOM ELECTRICITY",
+          "transaction_index": 3
+        }
+      ]
+    },
+    "csv/refunds.csv": {
+      "description": "Two merchant purchases paired with matching positive refunds within 5 days",
+      "transactions": [
+        {
+          "expected_canonical_merchant": "AMAZON",
+          "expected_category": "SHOPPING",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Amazon",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Original Amazon electronics purchase",
+          "raw_description": "UPI/P2M/123456789012/amazon@apl/Electronics",
+          "transaction_index": 0
+        },
+        {
+          "expected_canonical_merchant": "FLIPKART",
+          "expected_category": "SHOPPING",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Flipkart",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Original Flipkart POS purchase",
+          "raw_description": "POS DEBIT VISA 4411 FLIPKART",
+          "transaction_index": 1
+        },
+        {
+          "expected_canonical_merchant": "AMAZON",
+          "expected_category": "SHOPPING",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Amazon",
+          "expected_refund_type": "REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Amazon refund expected to be classified REFUND and offset against purchase by Task 5.2",
+          "raw_description": "REFUND AMAZON 884411",
+          "transaction_index": 2
+        },
+        {
+          "expected_canonical_merchant": "FLIPKART",
+          "expected_category": "SHOPPING",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Flipkart",
+          "expected_refund_type": "REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Flipkart refund expected to be classified REFUND and offset against purchase by Task 5.2",
+          "raw_description": "REFUND FLIPKART 993322",
+          "transaction_index": 3
+        }
+      ]
+    },
+    "csv/simple_valid.csv": {
+      "description": "Baseline fixture — all rows should parse cleanly",
+      "transactions": [
+        {
+          "expected_canonical_merchant": null,
+          "expected_category": "INCOME",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": null,
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Salary credit — should categorize as INCOME via Tier 1 rules",
+          "raw_description": "NEFT CR:HDFC0001234 SALARY CREDIT APRIL",
+          "transaction_index": 0
+        },
+        {
+          "expected_canonical_merchant": "SWIGGY",
+          "expected_category": "DINING",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Swiggy",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Swiggy UPI P2M order — single occurrence, not recurring",
+          "raw_description": "UPI/P2M/123456789012/swiggy@ybl/Order",
+          "transaction_index": 1
+        },
+        {
+          "expected_canonical_merchant": "AMAZON",
+          "expected_category": "SHOPPING",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Amazon",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Amazon POS purchase via AMZN MKTP alias",
+          "raw_description": "POS DEBIT VISA DDA 0423 AMZN MKTP US",
+          "transaction_index": 2
+        },
+        {
+          "expected_canonical_merchant": null,
+          "expected_category": "OTHER",
+          "expected_frequency": "MONTHLY",
+          "expected_is_recurring": true,
+          "expected_merchant": "LIC of India",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "medium",
+          "notes": "LIC premium is insurance — OTHER under current taxonomy (future INSURANCE category would be better); recurring pattern though single occurrence here",
+          "raw_description": "NACH DR HDFC0001234 LIC OF INDIA PREMIUM",
+          "transaction_index": 3
+        },
+        {
+          "expected_canonical_merchant": "BIGBASKET",
+          "expected_category": "GROCERIES",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "BigBasket",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "BigBasket UPI P2M grocery order",
+          "raw_description": "UPI/P2M/987654321098/bigbasket@paytm/Groceries",
+          "transaction_index": 4
+        }
+      ]
+    },
+    "csv/single_column.csv": {
+      "description": "Single-column CSV rejected as unusable schema — produces zero transactions",
+      "transactions": []
+    },
+    "csv/upi_narrations.csv": {
+      "description": "Eight UPI narration variants across P2M, P2P, DR, CR, and AUTOPAY patterns",
+      "transactions": [
+        {
+          "expected_canonical_merchant": "SWIGGY",
+          "expected_category": "DINING",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Swiggy",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "UPI P2M Swiggy order",
+          "raw_description": "UPI/P2M/123456789012/swiggy@okaxis/Order",
+          "transaction_index": 0
+        },
+        {
+          "expected_canonical_merchant": null,
+          "expected_category": "TRANSFER",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": null,
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "P2P payment to individual (rahul@ybl) — external TRANSFER, not an internal account transfer",
+          "raw_description": "UPI-P2P-987654321098-rahul@ybl-Split bill",
+          "transaction_index": 1
+        },
+        {
+          "expected_canonical_merchant": "AMAZON",
+          "expected_category": "SHOPPING",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Amazon",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "UPI DR Amazon shopping transaction",
+          "raw_description": "UPI/DR/123456789013/amazon@apl/Shopping",
+          "transaction_index": 2
+        },
+        {
+          "expected_canonical_merchant": "NETFLIX",
+          "expected_category": "ENTERTAINMENT",
+          "expected_frequency": "MONTHLY",
+          "expected_is_recurring": true,
+          "expected_merchant": "Netflix",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Netflix UPI AUTOPAY subscription — recurring monthly pattern (single row here cannot be clustered by Task 4.2 alone)",
+          "raw_description": "UPI/AUTOPAY/NETFLIX/123456789014/netflix@icici",
+          "transaction_index": 3
+        },
+        {
+          "expected_canonical_merchant": "ZOMATO",
+          "expected_category": "DINING",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Zomato",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "UPI P2M Zomato dinner order",
+          "raw_description": "UPI/P2M/123456789015/zomato@ybl/Dinner",
+          "transaction_index": 4
+        },
+        {
+          "expected_canonical_merchant": "UBER",
+          "expected_category": "TRANSPORT",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Uber",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "UPI P2M Uber cab ride",
+          "raw_description": "UPI/P2M/123456789016/uber@paytm/Cab Ride",
+          "transaction_index": 5
+        },
+        {
+          "expected_canonical_merchant": null,
+          "expected_category": "TRANSFER",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": null,
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "medium",
+          "notes": "P2P reimbursement inflow from friend — external TRANSFER rather than earned income; medium confidence since positive-amount fallback treats credits as INCOME",
+          "raw_description": "UPI/CR/123456789017/friend@okicici/Reimbursement",
+          "transaction_index": 6
+        },
+        {
+          "expected_canonical_merchant": "SPOTIFY",
+          "expected_category": "ENTERTAINMENT",
+          "expected_frequency": "MONTHLY",
+          "expected_is_recurring": true,
+          "expected_merchant": "Spotify",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Spotify UPI AUTOPAY subscription — recurring monthly pattern (single row here cannot be clustered by Task 4.2 alone)",
+          "raw_description": "UPI/AUTOPAY/SPOTIFY/123456789018/spotify@ibl",
+          "transaction_index": 7
+        }
+      ]
+    },
+    "csv/with_bom.csv": {
+      "description": "UTF-8 BOM prefixed CSV matching simple_valid.csv",
+      "transactions": [
+        {
+          "expected_canonical_merchant": null,
+          "expected_category": "INCOME",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": null,
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Salary credit — should categorize as INCOME via Tier 1 rules",
+          "raw_description": "NEFT CR:HDFC0001234 SALARY CREDIT APRIL",
+          "transaction_index": 0
+        },
+        {
+          "expected_canonical_merchant": "SWIGGY",
+          "expected_category": "DINING",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Swiggy",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Swiggy UPI P2M order — single occurrence, not recurring",
+          "raw_description": "UPI/P2M/123456789012/swiggy@ybl/Order",
+          "transaction_index": 1
+        },
+        {
+          "expected_canonical_merchant": "AMAZON",
+          "expected_category": "SHOPPING",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Amazon",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Amazon POS purchase via AMZN MKTP alias",
+          "raw_description": "POS DEBIT VISA DDA 0423 AMZN MKTP US",
+          "transaction_index": 2
+        },
+        {
+          "expected_canonical_merchant": null,
+          "expected_category": "OTHER",
+          "expected_frequency": "MONTHLY",
+          "expected_is_recurring": true,
+          "expected_merchant": "LIC of India",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "medium",
+          "notes": "LIC premium is insurance — OTHER under current taxonomy (future INSURANCE category would be better); recurring pattern though single occurrence here",
+          "raw_description": "NACH DR HDFC0001234 LIC OF INDIA PREMIUM",
+          "transaction_index": 3
+        },
+        {
+          "expected_canonical_merchant": "BIGBASKET",
+          "expected_category": "GROCERIES",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "BigBasket",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "BigBasket UPI P2M grocery order",
+          "raw_description": "UPI/P2M/987654321098/bigbasket@paytm/Groceries",
+          "transaction_index": 4
+        }
+      ]
+    },
+    "csv/with_preamble.csv": {
+      "description": "CSV with 3 account metadata preamble rows + blank row before header; transaction_index is post-parse (0..4)",
+      "transactions": [
+        {
+          "expected_canonical_merchant": null,
+          "expected_category": "INCOME",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": null,
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Salary credit — post-parse index 0 (raw CSV line 6)",
+          "raw_description": "NEFT CR:HDFC0001234 SALARY CREDIT APRIL",
+          "transaction_index": 0
+        },
+        {
+          "expected_canonical_merchant": "SWIGGY",
+          "expected_category": "DINING",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Swiggy",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Swiggy UPI P2M order — single occurrence, not recurring",
+          "raw_description": "UPI/P2M/123456789012/swiggy@ybl/Order",
+          "transaction_index": 1
+        },
+        {
+          "expected_canonical_merchant": "AMAZON",
+          "expected_category": "SHOPPING",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Amazon",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Amazon POS purchase via AMZN MKTP alias",
+          "raw_description": "POS DEBIT VISA DDA 0423 AMZN MKTP US",
+          "transaction_index": 2
+        },
+        {
+          "expected_canonical_merchant": null,
+          "expected_category": "OTHER",
+          "expected_frequency": "MONTHLY",
+          "expected_is_recurring": true,
+          "expected_merchant": "LIC of India",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "medium",
+          "notes": "LIC premium is insurance — OTHER under current taxonomy (future INSURANCE category would be better); recurring pattern though single occurrence here",
+          "raw_description": "NACH DR HDFC0001234 LIC OF INDIA PREMIUM",
+          "transaction_index": 3
+        },
+        {
+          "expected_canonical_merchant": "BIGBASKET",
+          "expected_category": "GROCERIES",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "BigBasket",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "BigBasket UPI P2M grocery order",
+          "raw_description": "UPI/P2M/987654321098/bigbasket@paytm/Groceries",
+          "transaction_index": 4
+        }
+      ]
+    },
+    "pdf/no_text_layer.pdf": {
+      "description": "Scanned PDF — parser should reject before categorization",
+      "transactions": []
+    },
+    "pdf/simple_valid.pdf": {
+      "description": "Text-layer PDF matching simple_valid.csv; all rows medium confidence because PDF word-boundary extraction is noisier",
+      "transactions": [
+        {
+          "expected_canonical_merchant": null,
+          "expected_category": "INCOME",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": null,
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "medium",
+          "notes": "Salary credit from PDF text layer (trailing APRIL truncated near column boundary); medium confidence due to PDF extraction noise",
+          "raw_description": "NEFT CR:HDFC0001234 SALARY CREDIT",
+          "transaction_index": 0
+        },
+        {
+          "expected_canonical_merchant": "SWIGGY",
+          "expected_category": "DINING",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Swiggy",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "medium",
+          "notes": "Swiggy UPI P2M order from PDF; medium confidence due to PDF extraction noise",
+          "raw_description": "UPI/P2M/123456789012/swiggy@ybl/Order",
+          "transaction_index": 1
+        },
+        {
+          "expected_canonical_merchant": "AMAZON",
+          "expected_category": "SHOPPING",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Amazon",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "medium",
+          "notes": "Amazon POS purchase from PDF (trailing US truncated near column boundary); medium confidence due to PDF extraction noise",
+          "raw_description": "POS DEBIT VISA DDA 0423 AMZN MKTP",
+          "transaction_index": 2
+        },
+        {
+          "expected_canonical_merchant": null,
+          "expected_category": "OTHER",
+          "expected_frequency": "MONTHLY",
+          "expected_is_recurring": true,
+          "expected_merchant": "LIC of India",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "medium",
+          "notes": "LIC premium from PDF (trailing PREMIUM truncated near column boundary); OTHER under current taxonomy and medium confidence due to PDF noise",
+          "raw_description": "NACH DR HDFC0001234 LIC OF INDIA",
+          "transaction_index": 3
+        },
+        {
+          "expected_canonical_merchant": "BIGBASKET",
+          "expected_category": "GROCERIES",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "BigBasket",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "medium",
+          "notes": "BigBasket UPI P2M order from PDF; medium confidence due to PDF extraction noise",
+          "raw_description": "UPI/P2M/987654321098/bigbasket@paytm/Groceries",
+          "transaction_index": 4
+        }
+      ]
+    },
+    "xlsx/simple_valid.xlsx": {
+      "description": "Excel workbook matching simple_valid.csv",
+      "transactions": [
+        {
+          "expected_canonical_merchant": null,
+          "expected_category": "INCOME",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": null,
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Salary credit — should categorize as INCOME via Tier 1 rules",
+          "raw_description": "NEFT CR:HDFC0001234 SALARY CREDIT APRIL",
+          "transaction_index": 0
+        },
+        {
+          "expected_canonical_merchant": "SWIGGY",
+          "expected_category": "DINING",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Swiggy",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Swiggy UPI P2M order — single occurrence, not recurring",
+          "raw_description": "UPI/P2M/123456789012/swiggy@ybl/Order",
+          "transaction_index": 1
+        },
+        {
+          "expected_canonical_merchant": "AMAZON",
+          "expected_category": "SHOPPING",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Amazon",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Amazon POS purchase via AMZN MKTP alias",
+          "raw_description": "POS DEBIT VISA DDA 0423 AMZN MKTP US",
+          "transaction_index": 2
+        },
+        {
+          "expected_canonical_merchant": null,
+          "expected_category": "OTHER",
+          "expected_frequency": "MONTHLY",
+          "expected_is_recurring": true,
+          "expected_merchant": "LIC of India",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "medium",
+          "notes": "LIC premium is insurance — OTHER under current taxonomy (future INSURANCE category would be better); recurring pattern though single occurrence here",
+          "raw_description": "NACH DR HDFC0001234 LIC OF INDIA PREMIUM",
+          "transaction_index": 3
+        },
+        {
+          "expected_canonical_merchant": "BIGBASKET",
+          "expected_category": "GROCERIES",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "BigBasket",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "BigBasket UPI P2M grocery order",
+          "raw_description": "UPI/P2M/987654321098/bigbasket@paytm/Groceries",
+          "transaction_index": 4
+        }
+      ]
+    },
+    "xlsx/with_preamble.xlsx": {
+      "description": "Excel workbook with 3 metadata preamble rows before header; transaction_index is post-parse (0..4)",
+      "transactions": [
+        {
+          "expected_canonical_merchant": null,
+          "expected_category": "INCOME",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": null,
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Salary credit — post-parse index 0 after skipping 3 XLSX preamble rows",
+          "raw_description": "NEFT CR:HDFC0001234 SALARY CREDIT APRIL",
+          "transaction_index": 0
+        },
+        {
+          "expected_canonical_merchant": "SWIGGY",
+          "expected_category": "DINING",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Swiggy",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Swiggy UPI P2M order — single occurrence, not recurring",
+          "raw_description": "UPI/P2M/123456789012/swiggy@ybl/Order",
+          "transaction_index": 1
+        },
+        {
+          "expected_canonical_merchant": "AMAZON",
+          "expected_category": "SHOPPING",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "Amazon",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "Amazon POS purchase via AMZN MKTP alias",
+          "raw_description": "POS DEBIT VISA DDA 0423 AMZN MKTP US",
+          "transaction_index": 2
+        },
+        {
+          "expected_canonical_merchant": null,
+          "expected_category": "OTHER",
+          "expected_frequency": "MONTHLY",
+          "expected_is_recurring": true,
+          "expected_merchant": "LIC of India",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "medium",
+          "notes": "LIC premium is insurance — OTHER under current taxonomy (future INSURANCE category would be better); recurring pattern though single occurrence here",
+          "raw_description": "NACH DR HDFC0001234 LIC OF INDIA PREMIUM",
+          "transaction_index": 3
+        },
+        {
+          "expected_canonical_merchant": "BIGBASKET",
+          "expected_category": "GROCERIES",
+          "expected_frequency": null,
+          "expected_is_recurring": false,
+          "expected_merchant": "BigBasket",
+          "expected_refund_type": "NOT_REFUND",
+          "expected_transfer_type": "NOT_TRANSFER",
+          "label_confidence": "high",
+          "notes": "BigBasket UPI P2M grocery order",
+          "raw_description": "UPI/P2M/987654321098/bigbasket@paytm/Groceries",
+          "transaction_index": 4
+        }
+      ]
+    }
+  },
+  "version": "1.0"
+}

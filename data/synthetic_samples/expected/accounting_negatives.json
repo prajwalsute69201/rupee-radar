@@ -1,0 +1,38 @@
+{
+  "fixture": "accounting_negatives.csv",
+  "description": "Parenthesized accounting negative notation (1,234.56) for outflows",
+  "expected": {
+    "transaction_count": 4,
+    "error_count": 0,
+    "transactions": [
+      {
+        "date": "2024-01-04",
+        "amount": "85000.00",
+        "category": "INCOME",
+        "merchant": "Hdfc0001234 Salary Credit",
+        "account": "Savings"
+      },
+      {
+        "date": "2024-02-04",
+        "amount": "-1234.56",
+        "category": "DINING",
+        "merchant": "Swiggy",
+        "account": "Savings"
+      },
+      {
+        "date": "2024-04-04",
+        "amount": "-2500.00",
+        "category": "GROCERIES",
+        "merchant": "BigBasket",
+        "account": "Savings"
+      },
+      {
+        "date": "2024-06-04",
+        "amount": "-980.50",
+        "category": "UTILITIES",
+        "merchant": "BESCOM",
+        "account": "Savings"
+      }
+    ]
+  }
+}

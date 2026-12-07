@@ -1,0 +1,45 @@
+{
+  "fixture": "simple_valid.csv",
+  "description": "Baseline 5-row statement with signed amounts and single DD/MM/YYYY date format",
+  "expected": {
+    "transaction_count": 5,
+    "error_count": 0,
+    "transactions": [
+      {
+        "date": "2024-01-04",
+        "amount": "85000.00",
+        "category": "INCOME",
+        "merchant": "Hdfc0001234 Salary Credit April",
+        "account": "Savings"
+      },
+      {
+        "date": "2024-02-04",
+        "amount": "-450.00",
+        "category": "DINING",
+        "merchant": "Swiggy",
+        "account": "Savings"
+      },
+      {
+        "date": "2024-03-04",
+        "amount": "-1200.00",
+        "category": "SHOPPING",
+        "merchant": "Amazon",
+        "account": "Savings"
+      },
+      {
+        "date": "2024-04-04",
+        "amount": "-1500.00",
+        "category": "OTHER",
+        "merchant": "Hdfc0001234 Lic Of India Premium",
+        "account": "Savings"
+      },
+      {
+        "date": "2024-05-04",
+        "amount": "-2300.00",
+        "category": "GROCERIES",
+        "merchant": "BigBasket",
+        "account": "Savings"
+      }
+    ]
+  }
+}

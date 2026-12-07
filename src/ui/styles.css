@@ -1,0 +1,157 @@
+/* ============================================================================
+ * RupeeRadar Custom UI Stylesheet
+ * ============================================================================
+ * Design rules:
+ *   1. Native-first: colors, base typography, widget borders, and radii are
+ *      governed by .streamlit/config.toml. Never override button colors, input
+ *      borders, or global typography here.
+ *   2. Stable selectors only: target st.container(key=...) via .st-key-<key>
+ *      or explicit custom HTML classes. Never target data-testid attributes or
+ *      internal Streamlit DOM classes (which change across releases).
+ *   3. Light-mode optimization: custom card surface tinting assumes the light
+ *      palette defined in .streamlit/config.toml.
+ * ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+ * KPI Cards (.kpi-card and st-key-kpi-* containers)
+ * Subtle elevated white cards with hover depth, matching Linear/Mercury style.
+ * ---------------------------------------------------------------------------- */
+.kpi-card,
+.st-key-kpi-total-expenses,
+.st-key-kpi-total-income,
+.st-key-kpi-net-cashflow,
+.st-key-kpi-recurring-commitments {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    padding: 20px;
+    border: 1px solid rgba(26, 26, 46, 0.06);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.kpi-card:hover,
+.st-key-kpi-total-expenses:hover,
+.st-key-kpi-total-income:hover,
+.st-key-kpi-net-cashflow:hover,
+.st-key-kpi-recurring-commitments:hover {
+    box-shadow: 0 4px 12px rgba(26, 26, 46, 0.10);
+}
+
+/* ----------------------------------------------------------------------------
+ * Metric Values (.metric-value)
+ * Tabular numerals prevent horizontal jitter across dynamic numbers.
+ * ---------------------------------------------------------------------------- */
+.metric-value {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+/* ----------------------------------------------------------------------------
+ * Insight Banners (.insight-banner and severity modifiers)
+ * 4px left accent border with muted background tint per severity level.
+ * ---------------------------------------------------------------------------- */
+.insight-banner {
+    border-left: 4px solid #2d6a4f;
+    background-color: rgba(45, 106, 79, 0.06);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+}
+
+.insight-banner--info,
+.st-key-insight-info,
+.insight-card.insight-info {
+    border-left: 4px solid #2d6a4f;
+    background-color: rgba(45, 106, 79, 0.07);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+}
+
+.insight-banner--warning,
+.st-key-insight-warning,
+.insight-card.insight-warning {
+    border-left: 4px solid #b8860b;
+    background-color: rgba(184, 134, 11, 0.08);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+}
+
+.insight-banner--critical,
+.st-key-insight-critical,
+.insight-card.insight-critical {
+    border-left: 4px solid #8b0000;
+    background-color: rgba(139, 0, 0, 0.07);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+}
+
+.insight-title {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.insight-message {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ----------------------------------------------------------------------------
+ * Provenance Trust Badges (.insight-badge*)
+ * Visually separates deterministic computed insights from AI narration.
+ * ---------------------------------------------------------------------------- */
+.insight-badge {
+    display: inline-block;
+    float: right;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.insight-badge-computed {
+    background-color: rgba(45, 106, 79, 0.14);
+    color: #1b4332;
+}
+
+.insight-badge-ai {
+    float: none;
+    margin-bottom: 8px;
+    background-color: rgba(83, 52, 131, 0.14);
+    color: #3c1e70;
+}
+
+/* ----------------------------------------------------------------------------
+ * Sidebar Container (.st-key-sidebar)
+ * Subtle right divider; internal section breaks use st.divider().
+ * ---------------------------------------------------------------------------- */
+.st-key-sidebar {
+    border-right: 1px solid rgba(26, 26, 46, 0.08);
+    padding-right: 12px;
+}
+
+/* ----------------------------------------------------------------------------
+ * Chart, Insight, and Table Section Containers
+ * Preserves native st.dataframe styling; adjusts outer container spacing only.
+ * ---------------------------------------------------------------------------- */
+.st-key-chart-spending-trend,
+.st-key-chart-category-breakdown,
+.st-key-insights-section {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    padding: 20px;
+    border: 1px solid rgba(26, 26, 46, 0.06);
+}
+
+.st-key-recent-transactions-table {
+    padding: 8px 4px;
+}

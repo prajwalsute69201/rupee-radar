@@ -1,0 +1,15 @@
+{
+  "fixture": "no_text_layer.pdf",
+  "description": "Image-only PDF containing zero extractable text words",
+  "expected": {
+    "transaction_count": 0,
+    "error_count": 1,
+    "transactions": [],
+    "errors": [
+      {
+        "row_number": 0,
+        "message": "No text layer detected — scanned PDFs are not supported without OCR"
+      }
+    ]
+  }
+}

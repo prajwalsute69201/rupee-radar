@@ -1,0 +1,24 @@
+{
+  "fixture": "internal_transfers.csv",
+  "description": "Paired internal self-transfer outflow from Savings and inflow to Wallet",
+  "expected": {
+    "transaction_count": 2,
+    "error_count": 0,
+    "transactions": [
+      {
+        "date": "2024-10-04",
+        "amount": "-5000.00",
+        "category": "TRANSFER",
+        "merchant": "Self Transfer To Wallet",
+        "account": "Savings"
+      },
+      {
+        "date": "2024-10-04",
+        "amount": "5000.00",
+        "category": "TRANSFER",
+        "merchant": "Self Transfer From Savings",
+        "account": "Wallet"
+      }
+    ]
+  }
+}

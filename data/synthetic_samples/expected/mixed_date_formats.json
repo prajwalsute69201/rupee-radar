@@ -1,0 +1,39 @@
+{
+  "fixture": "mixed_date_formats.csv",
+  "description": "Mixed DD/MM/YYYY and YYYY-MM-DD date formats within one CSV statement",
+  "expected": {
+    "transaction_count": 4,
+    "error_count": 0,
+    "transactions": [
+      {
+        "date": "2024-01-04",
+        "amount": "-450.00",
+        "category": "DINING",
+        "merchant": "Swiggy",
+        "account": "Savings"
+      },
+      {
+        "date": "2024-04-02",
+        "amount": "-550.00",
+        "category": "DINING",
+        "merchant": "Zomato",
+        "account": "Savings"
+      },
+      {
+        "date": "2024-03-04",
+        "amount": "-200.00",
+        "category": "TRANSPORT",
+        "merchant": "Uber",
+        "account": "Savings"
+      },
+      {
+        "date": "2024-04-04",
+        "amount": "-150.00",
+        "category": "TRANSPORT",
+        "merchant": "Ola",
+        "account": "Savings"
+      }
+    ]
+  },
+  "notes": "CSVParser parses each row individually against DEFAULT_DATE_FORMATS; DateParser (Task 2.2) flags mixed DD/MM/YYYY and YYYY-MM-DD columns as ambiguity_resolved_by='mixed'."
+}

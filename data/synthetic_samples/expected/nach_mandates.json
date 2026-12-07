@@ -1,0 +1,38 @@
+{
+  "fixture": "nach_mandates.csv",
+  "description": "Four NACH DR mandate rows carrying 20-character synthetic UMRNs",
+  "expected": {
+    "transaction_count": 4,
+    "error_count": 0,
+    "transactions": [
+      {
+        "date": "2024-05-04",
+        "amount": "-1500.00",
+        "category": "OTHER",
+        "merchant": "Hdfc0000123456789012 Lic Of India Premium",
+        "account": "Savings"
+      },
+      {
+        "date": "2024-07-04",
+        "amount": "-5000.00",
+        "category": "SAVINGS",
+        "merchant": "Icic0000123456789012 Hdfc Mutual Fund Sip",
+        "account": "Savings"
+      },
+      {
+        "date": "2024-12-04",
+        "amount": "-599.00",
+        "category": "UTILITIES",
+        "merchant": "Airtel",
+        "account": "Savings"
+      },
+      {
+        "date": "2024-04-18",
+        "amount": "-1420.00",
+        "category": "UTILITIES",
+        "merchant": "BESCOM",
+        "account": "Savings"
+      }
+    ]
+  }
+}

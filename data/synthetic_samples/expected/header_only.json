@@ -1,0 +1,9 @@
+{
+  "fixture": "header_only.csv",
+  "description": "Header row with zero transaction data rows",
+  "expected": {
+    "transaction_count": 0,
+    "error_count": 0,
+    "transactions": []
+  }
+}

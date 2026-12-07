@@ -1,0 +1,348 @@
+# ==============================================================================
+# RupeeRadar - Transaction Categorization Configuration
+# Schema Version: 1
+# ==============================================================================
+#
+# PURPOSE:
+# This declarative YAML file configures the rule-based categorization layer for
+# personal finance transactions. It maps normalized narration keywords, counterparty
+# strings, and merchant signals to canonical TransactionCategory values.
+#
+# EVALUATION SEMANTICS:
+# 1. First-Match-Wins with Priority:
+#    Rules are sorted primarily by `priority` descending (highest priority evaluated first).
+#    Within the same priority tier, the file order acts as the deterministic tiebreaker.
+#    Once a rule matches a transaction, evaluation halts immediately.
+# 2. Matching Target:
+#    IMPORTANT: Patterns match against the CLEANED description produced by
+#    `narration_cleaner.py` (and canonical merchant tokens), NOT raw bank narrations.
+#    Raw narrations contain channel codes, bank UTRs, and random reference IDs
+#    that produce severe false positives (e.g., UTR containing 'OLA' or 'VI').
+# 3. Match Types:
+#    - "literal" (default): Substring match against normalized uppercase description.
+#    - "regex": Full regular expression search across the description.
+#    - "fuzzy": RapidFuzz ratio similarity matching against merchant/description.
+#
+# HOW TO ADD A NEW RULE:
+# 1. Copy an existing rule block.
+# 2. Set `name` to a descriptive label for debugging and audit trails.
+# 3. Set `category` to one of the canonical TransactionCategory values:
+#    [INCOME, GROCERIES, DINING, TRANSPORT, UTILITIES, RENT, HEALTHCARE,
+#     ENTERTAINMENT, SHOPPING, SAVINGS, TRANSFER, OTHER]
+# 4. Provide one or more uppercase keywords in `patterns`.
+# 5. Position specific merchant rules above generic category rules or assign a higher
+#    `priority` value (e.g. priority: 10 vs priority: 1).
+#
+# HOW TO TEST:
+# Run the validation check via:
+#   python -c "import yaml; yaml.safe_load(open('config/categories.yaml'))"
+# Full unit tests and categorization regression tests execute in Task 3.2 via pytest.
+#
+# ==============================================================================
+
+version: 1
+
+rules:
+  # ============================================================================
+  # DINING & FOOD DELIVERY
+  # ============================================================================
+
+  # Swiggy corporate entity is "Bundl Technologies Pvt Ltd"; often appears as BUNDL
+  - name: "Swiggy food delivery"
+    category: DINING
+    patterns: ["SWIGGY", "BUNDL"]
+    priority: 10
+    confidence: 1.0
+
+  # Zomato corporate rebranding entity is "Eternal Limited"; appears as ETERNAL
+  - name: "Zomato food delivery"
+    category: DINING
+    patterns: ["ZOMATO", "ETERNAL"]
+    priority: 10
+    confidence: 1.0
+
+  - name: "Fast food and quick service restaurant chains"
+    category: DINING
+    patterns: ["DOMINOS", "MCDONALD", "KFC", "PIZZA HUT", "SUBWAY", "BURGER KING"]
+    priority: 5
+    confidence: 0.95
+
+  - name: "Cafes and specialty tea outlets"
+    category: DINING
+    patterns: ["STARBUCKS", "CHAAYOS", "CHAI POINT", "CAFE COFFEE DAY", "BLUE TOKAI", "THIRD WAVE"]
+    priority: 5
+    confidence: 0.95
+
+  - name: "Restaurant and dining POS"
+    category: DINING
+    patterns: ["RESTAURANT", "CAFE", "DINING", "BAR", "PUB", "BISTRO", "BAKERY", "DHABA"]
+    channels: ["POS", "UPI"]
+    priority: 1
+    confidence: 0.90
+
+  # ============================================================================
+  # GROCERIES & QUICK COMMERCE
+  # ============================================================================
+
+  - name: "Quick commerce groceries"
+    category: GROCERIES
+    patterns: ["BLINKIT", "ZEPTO", "BIGBASKET", "BB DAILY", "GROFER", "INSTAMART"]
+    priority: 10
+    confidence: 1.0
+
+  - name: "Supermarkets and hypermarkets"
+    category: GROCERIES
+    patterns: ["DMART", "JIOMART", "MORE RETAIL", "SPENCERS", "NATURES BASKET", "RELIANCE FRESH", "RELIANCE SMART"]
+    priority: 10
+    confidence: 0.95
+
+  - name: "Local grocery and kirana stores"
+    category: GROCERIES
+    patterns: ["SUPERMARKET", "GROCERY", "KIRANA", "PROVISION STORE", "VEGETABLE", "FRUIT"]
+    channels: ["POS", "UPI"]
+    priority: 1
+    confidence: 0.85
+
+  # ============================================================================
+  # TRANSPORT & TRAVEL
+  # ============================================================================
+
+  - name: "Ride hailing and urban mobility"
+    category: TRANSPORT
+    patterns: ["UBER", "OLA", "RAPIDO", "BLUSMART"]
+    priority: 10
+    confidence: 1.0
+
+  # Fuel outlets often clear through card swipe POS or QR
+  - name: "Fuel stations"
+    category: TRANSPORT
+    patterns: ["PETROL", "DIESEL", "FUEL", "HPCL", "BPCL", "IOCL", "INDIAN OIL", "SHELL"]
+    channels: ["POS", "UPI"]
+    priority: 5
+    confidence: 0.95
+
+  - name: "Railways and train ticketing"
+    category: TRANSPORT
+    patterns: ["IRCTC", "RAILWAY", "INDIAN RAIL"]
+    priority: 10
+    confidence: 1.0
+
+  - name: "Metro rail and local public transit"
+    category: TRANSPORT
+    patterns: ["METRO RAIL", "DMRC", "BMRCL", "MAHA METRO", "CHITRA METRO", "AUTO RICKSHAW"]
+    priority: 5
+    confidence: 0.95
+
+  - name: "Flight tickets and travel portals"
+    category: TRANSPORT
+    patterns: ["INDIGO", "AIR INDIA", "SPICEJET", "AKASA AIR", "MAKEMYTRIP", "EASEMYTRIP", "CLEARTRIP"]
+    priority: 5
+    confidence: 0.90
+
+  # ============================================================================
+  # UTILITIES & BILL PAYMENTS
+  # ============================================================================
+
+  # Note: "VI " has trailing space to avoid substring collision with words like 'SERVICES'
+  - name: "Mobile recharge and telecom"
+    category: UTILITIES
+    patterns: ["JIO", "AIRTEL", "VODAFONE", "VI ", "BSNL", "MTNL"]
+    priority: 5
+    confidence: 0.95
+
+  - name: "Electricity bill payments"
+    category: UTILITIES
+    patterns: ["BESCOM", "TATA POWER", "ADANI ELECTRIC", "BSES", "UPPCL", "WBSEDCL", "TSSPDCL", "ELECTRICITY"]
+    priority: 5
+    confidence: 0.95
+
+  - name: "Broadband and internet services"
+    category: UTILITIES
+    patterns: ["ACT FIBERNET", "HATHWAY", "YOU BROADBAND", "EXCITEL", "BROADBAND", "FIBER"]
+    priority: 5
+    confidence: 0.95
+
+  - name: "Piped gas and LPG cylinder bookings"
+    category: UTILITIES
+    patterns: ["INDANE", "BHARAT GAS", "HP GAS", "IGL", "MGL", "GUJARAT GAS", "PIPED GAS"]
+    priority: 5
+    confidence: 0.95
+
+  - name: "Municipal water and utility boards"
+    category: UTILITIES
+    patterns: ["BWSSB", "DJB", "MUNICIPAL", "WATER BOARD", "WATER BILL"]
+    priority: 5
+    confidence: 0.90
+
+  # ============================================================================
+  # SHOPPING & E-COMMERCE
+  # ============================================================================
+
+  - name: "Major e-commerce marketplaces"
+    category: SHOPPING
+    patterns: ["AMAZON", "AMZN", "FLIPKART", "MYNTRA", "AJIO", "NYKAA", "MEESHO", "TATA CLIQ"]
+    priority: 10
+    confidence: 0.95
+
+  - name: "Electronics retail stores"
+    category: SHOPPING
+    patterns: ["CROMA", "RELIANCE DIGITAL", "VIJAY SALES", "APPLE STORE"]
+    priority: 5
+    confidence: 0.95
+
+  - name: "Apparel, fashion, and sportswear"
+    category: SHOPPING
+    patterns: ["ZARA", "H&M", "WESTSIDE", "PANTALOONS", "MAX FASHION", "SHOPPERS STOP", "UNIQLO", "DECATHLON"]
+    priority: 5
+    confidence: 0.95
+
+  - name: "Physical retail and mall POS"
+    category: SHOPPING
+    patterns: ["RETAIL", "STORE", "MALL", "LIFESTYLE"]
+    channels: ["POS"]
+    priority: 1
+    confidence: 0.80
+
+  # ============================================================================
+  # ENTERTAINMENT & LEISURE
+  # ============================================================================
+
+  - name: "Streaming subscriptions"
+    category: ENTERTAINMENT
+    patterns: ["NETFLIX", "PRIME VIDEO", "HOTSTAR", "DISNEY", "SPOTIFY", "APPLE MUSIC", "YOUTUBE PREMIUM", "SONYLIV", "ZEE5"]
+    priority: 10
+    confidence: 1.0
+
+  - name: "Cinema and entertainment ticketing"
+    category: ENTERTAINMENT
+    patterns: ["BOOKMYSHOW", "PVR", "INOX", "CINEPOLIS", "CARNIVAL CINEMAS"]
+    priority: 10
+    confidence: 0.95
+
+  - name: "Digital gaming and app stores"
+    category: ENTERTAINMENT
+    patterns: ["STEAM", "PLAYSTATION", "XBOX", "NINTENDO", "GOOGLE PLAY"]
+    priority: 5
+    confidence: 0.90
+
+  # ============================================================================
+  # HEALTHCARE & PHARMACY
+  # ============================================================================
+
+  - name: "Pharmacies and medicine orders"
+    category: HEALTHCARE
+    patterns: ["APOLLO PHARMACY", "MEDPLUS", "NETMEDS", "1MG", "PHARMEASY", "WELLNESS FOREVER", "CHEMIST", "PHARMACY"]
+    priority: 10
+    confidence: 0.95
+
+  - name: "Hospitals, clinics, and diagnostics"
+    category: HEALTHCARE
+    patterns: ["HOSPITAL", "CLINIC", "DIAGNOSTIC", "PATHOLOGY", "LAL PATHLABS", "DR LAL", "METROPOLIS", "MAX HEALTHCARE", "FORTIS", "MANIPAL"]
+    priority: 5
+    confidence: 0.95
+
+  # ============================================================================
+  # RENT & HOUSING
+  # ============================================================================
+
+  - name: "Rental portals and property management"
+    category: RENT
+    patterns: ["NOBROKER", "HOUSING.COM", "CRED RENT", "MAGICBRICKS", "HOUSE RENT", "RENT PAYMENT"]
+    priority: 10
+    confidence: 0.95
+
+  # Explicit rent keyword with amount threshold to filter casual petty transfers
+  - name: "High-value rent transfers"
+    category: RENT
+    patterns: ["RENT"]
+    channels: ["UPI", "NEFT", "RTGS", "IMPS"]
+    min_amount: 3000.0
+    priority: 3
+    confidence: 0.85
+
+  # ============================================================================
+  # SAVINGS & INVESTMENTS
+  # ============================================================================
+
+  - name: "Mutual funds, stock broking, and investments"
+    category: SAVINGS
+    patterns: ["ZERODHA", "GROWW", "UPSTOX", "KFINTECH", "CAMS", "MUTUAL FUND", "NPS TRUST", "PPF", "EPFO"]
+    priority: 10
+    confidence: 0.95
+
+  - name: "Fixed and recurring deposits"
+    category: SAVINGS
+    patterns: ["FD OPENING", "TERM DEPOSIT", "RD INSTALLMENT", "FIXED DEPOSIT"]
+    priority: 5
+    confidence: 0.95
+
+  # ============================================================================
+  # INCOME & CREDITS
+  # ============================================================================
+
+  - name: "Corporate salary credit"
+    category: INCOME
+    patterns: ["SALARY", "SAL CR", "PAYROLL", "SALARY CREDIT"]
+    channels: ["NEFT", "RTGS", "IMPS", "NACH"]
+    min_amount: 5000.0
+    priority: 10
+    confidence: 0.95
+
+  - name: "Bank savings interest credit"
+    category: INCOME
+    patterns: ["INTEREST", "INT CR", "INT.PD", "SB INT", "CREDIT INTEREST"]
+    priority: 10
+    confidence: 0.95
+
+  - name: "Dividend credits"
+    category: INCOME
+    patterns: ["DIVIDEND", "DIV CR", "ACH CR DIVIDEND"]
+    priority: 5
+    confidence: 0.90
+
+  # ============================================================================
+  # TRANSFERS & INTERNAL MOVEMENTS
+  # ============================================================================
+
+  - name: "UPI P2P transfer"
+    category: TRANSFER
+    patterns: ["UPI/P2P", "UPI-P2P", "P2P TRANSFER"]
+    channels: ["UPI"]
+    priority: 2
+    confidence: 0.80
+
+  - name: "Self-account transfers and auto-sweeps"
+    category: TRANSFER
+    patterns: ["OWN ACCOUNT", "SELF TRANSFER", "AUTO SWEEP", "MOD BALANCE", "SWEEP TRF"]
+    priority: 5
+    confidence: 0.90
+
+  # ============================================================================
+  # OTHER & BANK CHARGES
+  # ============================================================================
+
+  - name: "Bank fees, taxes, and service charges"
+    category: OTHER
+    patterns: ["CHGS", "CHARGE", "SMS FEE", "AMC", "GST", "CONSOLIDATED CHARGES", "MIN BAL CHG", "DEBIT CARD FEE"]
+    priority: 5
+    confidence: 0.90
+
+  - name: "ATM cash withdrawals"
+    category: OTHER
+    patterns: ["ATM WDL", "CASH WDL", "ATM CASH", "NFS WDL", "SELF WDL"]
+    channels: ["ATM"]
+    priority: 5
+    confidence: 0.95
+
+  # ============================================================================
+  # CATCH-ALL FALLBACK RULE
+  # ============================================================================
+  # Evaluated strictly last (lowest priority -999). Assigned low confidence (0.1)
+  # to signal to downstream analytics and audit pipelines that this categorization
+  # is a non-confident default fallback requiring manual inspection.
+  - name: "Uncategorized fallback"
+    category: OTHER
+    patterns: [".*"]
+    match_type: "regex"
+    priority: -999
+    confidence: 0.1

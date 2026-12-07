@@ -1,0 +1,66 @@
+{
+  "fixture": "upi_narrations.csv",
+  "description": "Eight UPI narration variants across P2M, P2P, DR, and AUTOPAY patterns",
+  "expected": {
+    "transaction_count": 8,
+    "error_count": 0,
+    "transactions": [
+      {
+        "date": "2024-01-04",
+        "amount": "-320.00",
+        "category": "DINING",
+        "merchant": "Swiggy",
+        "account": "Savings"
+      },
+      {
+        "date": "2024-02-04",
+        "amount": "-600.00",
+        "category": "OTHER",
+        "merchant": "Upi P2p 987654321098 Rahul",
+        "account": "Savings"
+      },
+      {
+        "date": "2024-03-04",
+        "amount": "-1499.00",
+        "category": "SHOPPING",
+        "merchant": "Amazon",
+        "account": "Savings"
+      },
+      {
+        "date": "2024-04-04",
+        "amount": "-649.00",
+        "category": "ENTERTAINMENT",
+        "merchant": "Netflix",
+        "account": "Savings"
+      },
+      {
+        "date": "2024-05-04",
+        "amount": "-540.00",
+        "category": "DINING",
+        "merchant": "Zomato",
+        "account": "Savings"
+      },
+      {
+        "date": "2024-06-04",
+        "amount": "-240.00",
+        "category": "TRANSPORT",
+        "merchant": "Uber",
+        "account": "Savings"
+      },
+      {
+        "date": "2024-07-04",
+        "amount": "500.00",
+        "category": "INCOME",
+        "merchant": "Friend",
+        "account": "Savings"
+      },
+      {
+        "date": "2024-08-04",
+        "amount": "-119.00",
+        "category": "ENTERTAINMENT",
+        "merchant": "Spotify",
+        "account": "Savings"
+      }
+    ]
+  }
+}

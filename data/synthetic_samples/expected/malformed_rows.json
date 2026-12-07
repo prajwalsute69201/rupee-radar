@@ -1,0 +1,38 @@
+{
+  "fixture": "malformed_rows.csv",
+  "description": "Mixed valid and malformed rows (invalid date, invalid amount, empty description)",
+  "expected": {
+    "transaction_count": 2,
+    "error_count": 3,
+    "transactions": [
+      {
+        "date": "2024-01-04",
+        "amount": "-450.00",
+        "category": "DINING",
+        "merchant": "Swiggy",
+        "account": "Savings"
+      },
+      {
+        "date": "2024-05-04",
+        "amount": "-200.00",
+        "category": "OTHER",
+        "merchant": "Valid Row",
+        "account": "Savings"
+      }
+    ],
+    "errors": [
+      {
+        "row_number": 3,
+        "message": "Unparseable date: 'INVALID_DATE'"
+      },
+      {
+        "row_number": 4,
+        "message": "Unparseable amount: 'BAD_AMOUNT'"
+      },
+      {
+        "row_number": 5,
+        "message": "Missing required field(s): description"
+      }
+    ]
+  }
+}

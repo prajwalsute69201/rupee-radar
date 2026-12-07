@@ -1,0 +1,15 @@
+{
+  "fixture": "single_column.csv",
+  "description": "Single-column CSV rejected as unusable schema by HeaderDetector",
+  "expected": {
+    "transaction_count": 0,
+    "error_count": 1,
+    "transactions": [],
+    "errors": [
+      {
+        "row_number": 1,
+        "message": "Unusable schema: missing ['amount', 'date', 'description']"
+      }
+    ]
+  }
+}

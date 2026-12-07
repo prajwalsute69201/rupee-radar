@@ -1,0 +1,4 @@
+Date,Description,Amount
+2024-01-15,Valid Coffee Expense,-150.00
+2024-01-16,Invalid Row,NOT_A_NUMBER
+2024-01-17,Another Valid Expense,-300.00

@@ -1,0 +1,9 @@
+{
+  "fixture": "empty.csv",
+  "description": "Zero-byte empty CSV file",
+  "expected": {
+    "transaction_count": 0,
+    "error_count": 0,
+    "transactions": []
+  }
+}

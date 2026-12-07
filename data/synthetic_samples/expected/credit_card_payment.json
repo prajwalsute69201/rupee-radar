@@ -1,0 +1,31 @@
+{
+  "fixture": "credit_card_payment.csv",
+  "description": "Credit card bill payment from Savings alongside card purchases in Credit Card account",
+  "expected": {
+    "transaction_count": 3,
+    "error_count": 0,
+    "transactions": [
+      {
+        "date": "2024-02-04",
+        "amount": "-1200.00",
+        "category": "DINING",
+        "merchant": "Swiggy",
+        "account": "Credit Card"
+      },
+      {
+        "date": "2024-05-04",
+        "amount": "-8800.00",
+        "category": "SHOPPING",
+        "merchant": "Amazon",
+        "account": "Credit Card"
+      },
+      {
+        "date": "2024-04-15",
+        "amount": "-10000.00",
+        "category": "OTHER",
+        "merchant": "Cc Payment Hdfc",
+        "account": "Savings"
+      }
+    ]
+  }
+}
